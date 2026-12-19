@@ -1,0 +1,84 @@
+---
+import Logo from "./Logo.astro";
+import { SITES } from "../sites.js";
+
+interface Link { label: string; href: string }
+interface Props {
+  site: "hub" | "aws";
+  links: Link[];
+  cta?: Link;
+}
+const { site, links, cta } = Astro.props;
+const home = site === "hub" ? "/" : "/";
+const suffix = site === "aws" ? "AWS" : undefined;
+const others = site === "hub"
+  ? [SITES.docs, SITES.aws]
+  : [SITES.hub, SITES.docs];
+---
+<header class="tw-header">
+  <div class="tw-wrap tw-header__bar">
+    <a href={home} aria-label="Home"><Logo suffix={suffix} /></a>
+    <button class="tw-header__menu" type="button" aria-expanded="false" aria-controls="tw-nav">Menu</button>
+    <nav id="tw-nav" class="tw-header__nav" aria-label="Primary">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li class="tw-header__sep" aria-hidden="true"></li>
+        {others.map((s) => <li><a class="tw-header__ext" href={s.href}>{s.label}</a></li>)}
+        <li>
+          <button class="tw-theme" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+          </button>
+        </li>
+        {cta && <li><a class="tw-header__cta" href={cta.href}>{cta.label}</a></li>}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .tw-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--tw-paper) 88%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--tw-line)}
+  .tw-header__bar{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .tw-header__nav ul{list-style:none;display:flex;align-items:center;gap:24px;margin:0;padding:0}
+  .tw-header__nav a{font-size:15.5px;color:var(--tw-muted);transition:color .15s}
+  .tw-header__nav a:hover{color:var(--tw-ink)}
+  .tw-header__ext{font-family:var(--tw-mono);font-size:13.5px!important}
+  .tw-header__sep{width:1px;height:18px;background:var(--tw-line)}
+  .tw-header__cta{color:var(--tw-on-ink)!important;background:var(--tw-ink);padding:8px 16px;border-radius:999px;font-weight:600}
+  .tw-theme{background:none;border:1px solid var(--tw-line);color:var(--tw-muted);border-radius:8px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
+  .tw-theme:hover{color:var(--tw-ink);border-color:var(--tw-ink)}
+  .tw-header__menu{display:none;background:none;border:1px solid var(--tw-line);color:var(--tw-ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer}
+  @media (max-width:860px){
+    .tw-header__menu{display:block}
+    .tw-header__nav{display:none;position:absolute;left:0;right:0;top:70px;background:var(--tw-paper);border-bottom:1px solid var(--tw-line)}
+    .tw-header__nav[data-open]{display:block}
+    .tw-header__nav ul{flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 20px}
+    .tw-header__nav li{width:100%}
+    .tw-header__nav a{display:block;padding:12px 0;font-size:17px}
+    .tw-header__sep{width:100%;height:1px;margin:8px 0}
+    .tw-header__cta{display:inline-block!important;margin-top:10px}
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".tw-header__menu");
+  const nav = document.getElementById("tw-nav");
+  btn?.addEventListener("click", () => {
+    const open = nav?.toggleAttribute("data-open");
+    btn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+  nav?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) {
+      nav.removeAttribute("data-open");
+      btn?.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.querySelector(".tw-theme")?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = dark ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("tw-theme", next); } catch {}
+  });
+</script>

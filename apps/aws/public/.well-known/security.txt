@@ -1,0 +1,5 @@
+Contact: mailto:Thinkwerke@tutamail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://aws.thinkwerke.com/.well-known/security.txt
+Policy: https://docs.thinkwerke.com/threat-models/thinkwerke-sites/#reporting-a-vulnerability

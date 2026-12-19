@@ -1,0 +1,26 @@
+{
+  "name": "thinkwerke",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:hub": "npm run dev -w @thinkwerke/hub",
+    "dev:docs": "npm run dev -w @thinkwerke/docs",
+    "dev:aws": "npm run dev -w @thinkwerke/aws",
+    "build": "npm run build -w @thinkwerke/hub && npm run build -w @thinkwerke/docs && npm run build -w @thinkwerke/aws",
+    "check:text": "node scripts/check-text.mjs",
+    "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file apps/hub/public/sbom.cdx.json",
+    "check:csp": "node scripts/csp-verify.mjs"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "^7.0.1",
+    "playwright": "^1.66.1"
+  }
+}

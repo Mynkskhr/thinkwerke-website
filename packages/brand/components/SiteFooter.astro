@@ -1,0 +1,51 @@
+---
+import Logo from "./Logo.astro";
+import { SITES, CONTACT } from "../sites.js";
+interface Props { note?: string }
+const { note } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="tw-footer">
+  <div class="tw-wrap">
+    <div class="tw-footer__top">
+      <div>
+        <Logo />
+        <p class="tw-footer__line">Security engineering for AI agents, software supply chains and cloud platforms. Built in public.</p>
+      </div>
+      <div class="tw-footer__cols">
+        <div>
+          <h4>Sites</h4>
+          <a href={SITES.hub.href}>thinkwerke.com</a>
+          <a href={SITES.docs.href}>docs.thinkwerke.com</a>
+          <a href={SITES.aws.href}>aws.thinkwerke.com</a>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <a href={CONTACT.github} rel="me noopener">GitHub</a>
+          <a href={CONTACT.gitlab} rel="me noopener">GitLab</a>
+          <a href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={`mailto:${CONTACT.email}`}>Email</a>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <a href="https://thinkwerke.com/sbom.cdx.json">Site SBOM</a>
+          <a href="https://thinkwerke.com/.well-known/security.txt">security.txt</a>
+          <a href="https://docs.thinkwerke.com/threat-models/thinkwerke-sites/">Site threat model</a>
+        </div>
+      </div>
+    </div>
+    {note && <p class="tw-footer__note">{note}</p>}
+    <p class="tw-footer__copy">© {year} Mayank Sekhar · Thinkwerke</p>
+  </div>
+</footer>
+<style>
+  .tw-footer{border-top:1px solid var(--tw-line);padding:56px 0 40px;background:var(--tw-surface-2)}
+  .tw-footer__top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .tw-footer__line{color:var(--tw-muted);max-width:42ch;margin-top:14px;font-size:16px}
+  .tw-footer__cols{display:flex;gap:56px;flex-wrap:wrap}
+  .tw-footer h4{font-family:var(--tw-mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tw-dim);margin:0 0 12px}
+  .tw-footer a{display:block;color:var(--tw-muted);font-size:15.5px;padding:3px 0}
+  .tw-footer a:hover{color:var(--tw-ink)}
+  .tw-footer__note{margin:36px 0 0;font-size:14px;color:var(--tw-dim);max-width:90ch}
+  .tw-footer__copy{margin:28px 0 0;font-size:14px;color:var(--tw-dim)}
+</style>

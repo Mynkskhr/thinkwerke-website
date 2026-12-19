@@ -1,0 +1,34 @@
+---
+import "@thinkwerke/brand/fonts.css";
+import "@thinkwerke/brand/tokens.css";
+import "@thinkwerke/brand/base.css";
+import Head from "@thinkwerke/brand/components/Head.astro";
+import SiteHeader from "@thinkwerke/brand/components/SiteHeader.astro";
+import SiteFooter from "@thinkwerke/brand/components/SiteFooter.astro";
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+
+const links = [
+  { label: "Approach", href: "/#approach" },
+  { label: "Work", href: "/#work" },
+  { label: "Record", href: "/#record" },
+  { label: "Practice", href: "/#practice" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader site="hub" links={links} cta={{ label: "Contact", href: "/#contact" }} />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>
+<style>
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--tw-ink);color:var(--tw-on-ink);padding:8px 14px;border-radius:8px;z-index:50}
+  .skip:focus{left:12px}
+</style>

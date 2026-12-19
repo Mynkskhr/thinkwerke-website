@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { themes } from "../../data/themes";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", (e) => !e.data.draft);
+  return articles.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const date = d.published.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+<Base title={`${d.title} | Thinkwerke AWS`} description={d.summary}>
+  <article class="tw-wrap page">
+    <a class="back tw-mono" href="/#articles">All articles</a>
+    <header class="head">
+      <p class="tw-eyebrow">{themes[d.theme].title}</p>
+      <h1>{d.title}</h1>
+      <p class="tw-lede">{d.summary}</p>
+      <p class="tw-mono date">{date}</p>
+    </header>
+    <div class="grid">
+      <div class="tw-prose"><Content /></div>
+      <aside class="meta">
+        <div><span>Services</span><p class="tags">{d.services.map((s) => <span class="tw-tag">{s}</span>)}</p></div>
+        {d.wellArchitected.length > 0 && (
+          <div><span>Well Architected</span><ul>{d.wellArchitected.map((w) => <li>{w}</li>)}</ul></div>
+        )}
+        {d.repo && <div><span>Terraform</span><a class="tw-link" href={d.repo} rel="noopener">Repository</a></div>}
+        {d.video && <div><span>Video</span><a class="tw-link" href={d.video} rel="noopener">Watch the walkthrough</a></div>}
+      </aside>
+    </div>
+  </article>
+</Base>
+<style>
+  .page{padding:56px 28px 96px}
+  .back{font-size:13.5px;color:var(--tw-signal-text)}
+  .back::before{content:"\2190  "}
+  .head{margin:28px 0 48px;max-width:860px}
+  .head h1{font-size:clamp(36px,4.6vw,54px);margin:0 0 18px}
+  .date{font-size:13px;color:var(--tw-dim)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:64px;align-items:start}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .meta{position:sticky;top:96px;border-top:2px solid var(--tw-ink)}
+  .meta div{padding:16px 0;border-bottom:1px solid var(--tw-line);font-size:15px}
+  .meta span:first-child{display:block;font-family:var(--tw-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-dim);margin-bottom:6px}
+  .meta ul{margin:0;padding-left:18px;color:var(--tw-muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+</style>

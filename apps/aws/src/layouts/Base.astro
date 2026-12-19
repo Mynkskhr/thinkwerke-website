@@ -1,0 +1,29 @@
+---
+import "@thinkwerke/brand/fonts.css";
+import "@thinkwerke/brand/tokens.css";
+import "@thinkwerke/brand/base.css";
+import Head from "@thinkwerke/brand/components/Head.astro";
+import SiteHeader from "@thinkwerke/brand/components/SiteHeader.astro";
+import SiteFooter from "@thinkwerke/brand/components/SiteFooter.astro";
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+
+const links = [
+  { label: "Themes", href: "/#themes" },
+  { label: "Articles", href: "/#articles" },
+  { label: "How I write these", href: "/#method" },
+];
+const disclaimer = "aws.thinkwerke.com is an independent publication by Mayank Sekhar. It is not affiliated with, sponsored or endorsed by Amazon Web Services. Amazon Web Services, AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    <SiteHeader site="aws" links={links} />
+    <main id="main"><slot /></main>
+    <SiteFooter note={disclaimer} />
+  </body>
+</html>
