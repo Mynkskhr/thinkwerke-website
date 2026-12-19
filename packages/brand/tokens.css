@@ -1,0 +1,70 @@
+/*
+  Thinkwerke design tokens. One source for all three sites.
+
+  Colour strategy
+  Navy carries the brand: the hue most associated with trust and stability,
+  used for decades by institutions in regulated industries.
+  Warm paper and near black text keep it calm and readable.
+  One signal colour, the Thinkwerke orange, is reserved for marks, focus and
+  the single most important action on a page. Nothing else is coloured.
+  No gradients, no neon, no glass effects: they date quickly.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Light (default) */
+  --tw-paper: #FAF9F6;
+  --tw-surface: #FFFFFF;
+  --tw-surface-2: #F2F1EC;
+  --tw-line: #DEDCD4;
+  --tw-ink: #0B2545;          /* brand navy: headings, primary buttons */
+  --tw-text: #18202B;
+  --tw-muted: #4F5966;
+  --tw-dim: #636C78;
+  --tw-signal: #DC7C00;       /* marks, bars, focus rings */
+  --tw-signal-text: #9A5200;  /* signal colour when it must be read as text */
+  --tw-on-ink: #FFFFFF;
+  --tw-ok: #1E6B45;
+
+  /* Type */
+  --tw-serif: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
+  --tw-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --tw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Scale */
+  --tw-max: 1140px;
+  --tw-radius: 10px;
+  --tw-radius-lg: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tw-paper: #08172B;
+    --tw-surface: #0D1F38;
+    --tw-surface-2: #12284A;
+    --tw-line: #223A5C;
+    --tw-ink: #E9EEF5;
+    --tw-text: #DCE3EC;
+    --tw-muted: #A5B1C2;
+    --tw-dim: #8291A6;
+    --tw-signal: #F0A030;
+    --tw-signal-text: #F4B45A;
+    --tw-on-ink: #08172B;
+    --tw-ok: #7FD1A3;
+  }
+}
+
+:root[data-theme="dark"] {
+  --tw-paper: #08172B;
+  --tw-surface: #0D1F38;
+  --tw-surface-2: #12284A;
+  --tw-line: #223A5C;
+  --tw-ink: #E9EEF5;
+  --tw-text: #DCE3EC;
+  --tw-muted: #A5B1C2;
+  --tw-dim: #8291A6;
+  --tw-signal: #F0A030;
+  --tw-signal-text: #F4B45A;
+  --tw-on-ink: #08172B;
+  --tw-ok: #7FD1A3;
+}

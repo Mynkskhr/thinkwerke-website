@@ -1,0 +1,15 @@
+{
+  "name": "@thinkwerke/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node ../../scripts/csp.mjs dist --wasm",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "@thinkwerke/brand": "*",
+    "astro": "^7.5.2"
+  }
+}

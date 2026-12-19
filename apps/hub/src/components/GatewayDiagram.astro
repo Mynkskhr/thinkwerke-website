@@ -1,0 +1,53 @@
+<figure class="dg">
+  <svg viewBox="0 0 560 420" role="img" aria-labelledby="dg-t dg-d">
+    <title id="dg-t">Deterministic control around an AI agent</title>
+    <desc id="dg-d">An untrusted agent calls a tool gateway over mutual TLS. The gateway enforces policy and short lived identity before reaching tools and data, and writes every decision to an evidence log.</desc>
+
+    <rect class="zone-u" x="16" y="70" width="148" height="196" rx="12" />
+    <text class="lab" x="30" y="94">UNTRUSTED</text>
+    <rect class="box" x="28" y="122" width="124" height="84" rx="8" />
+    <text class="t" x="42" y="158">Agent</text>
+    <text class="s" x="42" y="178">model, prompts</text>
+
+    <rect class="zone-d" x="194" y="40" width="204" height="250" rx="12" />
+    <text class="lab sig" x="210" y="64">DETERMINISTIC</text>
+    <rect class="core" x="212" y="104" width="168" height="124" rx="8" />
+    <text class="t" x="230" y="136">Tool gateway</text>
+    <text class="s" x="230" y="160">policy as code</text>
+    <text class="s" x="230" y="178">token exchange</text>
+    <text class="s" x="230" y="196">short lived identity</text>
+    <text class="s" x="230" y="214">deny by default</text>
+
+    <rect class="box" x="430" y="94" width="114" height="56" rx="8" />
+    <text class="t" x="448" y="127">Tools</text>
+    <rect class="box" x="430" y="184" width="114" height="56" rx="8" />
+    <text class="t" x="448" y="217">Data</text>
+
+    <path class="flow" d="M152 164 H212" />
+    <text class="s" x="166" y="154">mTLS</text>
+    <path class="flow" d="M380 140 L430 122" />
+    <path class="flow" d="M380 192 L430 212" />
+
+    <path class="flow q" d="M296 228 V326" />
+    <rect class="box" x="212" y="326" width="168" height="60" rx="8" />
+    <text class="t" x="230" y="352">Evidence log</text>
+    <text class="s" x="230" y="372">signed decisions</text>
+  </svg>
+  <figcaption>The model proposes. Code decides. Every decision leaves a record.</figcaption>
+</figure>
+<style>
+  .dg{margin:0;background:var(--tw-surface);border:1px solid var(--tw-line);border-radius:var(--tw-radius-lg);padding:20px 20px 14px}
+  .dg svg{width:100%;height:auto}
+  figcaption{font-family:var(--tw-mono);font-size:12.5px;color:var(--tw-dim);padding:10px 4px 2px}
+  .box{fill:var(--tw-surface-2);stroke:var(--tw-line);stroke-width:1.2}
+  .core{fill:color-mix(in srgb,var(--tw-signal) 9%,var(--tw-surface));stroke:var(--tw-signal);stroke-width:1.5}
+  .zone-d{fill:none;stroke:var(--tw-ink);stroke-width:1.2}
+  .zone-u{fill:none;stroke:var(--tw-dim);stroke-width:1;stroke-dasharray:3 5}
+  .t{font-family:var(--tw-mono);font-size:13px;font-weight:500;fill:var(--tw-ink)}
+  .s{font-family:var(--tw-mono);font-size:11px;fill:var(--tw-muted)}
+  .lab{font-family:var(--tw-mono);font-size:10.5px;letter-spacing:.12em;fill:var(--tw-dim)}
+  .lab.sig{fill:var(--tw-ink)}
+  .flow{stroke:var(--tw-signal);stroke-width:1.8;fill:none;stroke-dasharray:5 6;animation:f 1.6s linear infinite}
+  .flow.q{stroke:var(--tw-dim);animation-duration:2.8s}
+  @keyframes f{to{stroke-dashoffset:-22}}
+</style>

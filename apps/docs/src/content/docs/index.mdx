@@ -1,0 +1,26 @@
+---
+title: Thinkwerke Docs
+description: Hands on labs, architecture decisions, threat models and runbooks for the Thinkwerke projects.
+template: splash
+hero:
+  tagline: The working record behind thinkwerke.com. Every lab is reproducible, pinned to a repository tag, and ends with a way to verify it worked.
+  actions:
+    - text: How these docs work
+      link: /start-here/how-these-docs-work/
+      icon: right-arrow
+    - text: Back to thinkwerke.com
+      link: https://thinkwerke.com
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Sections
+
+<CardGrid>
+  <LinkCard title="Labs" description="Step by step builds with verification and the evidence each one produces." href="/labs/agentic-zero-trust/" />
+  <LinkCard title="BOM Project" description="Software, AI, Kubernetes, cryptography and operations bills of materials across every project." href="/bom/" />
+  <LinkCard title="Architecture decisions" description="Why things are built the way they are, including what was rejected." href="/decisions/0001-platform-and-hosting/" />
+  <LinkCard title="Threat models" description="Assets, trust boundaries, threats and the controls that answer them." href="/threat-models/thinkwerke-sites/" />
+  <LinkCard title="Runbooks" description="How things are deployed, rolled back and recovered." href="/runbooks/deploy-and-rollback/" />
+</CardGrid>

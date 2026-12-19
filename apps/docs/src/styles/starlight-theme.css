@@ -1,0 +1,63 @@
+/* Maps Thinkwerke brand tokens onto Starlight. Starlight's default theme is dark. */
+:root {
+  --sl-font: var(--tw-sans);
+  --sl-font-mono: var(--tw-mono);
+  --sl-text-base: 1.0625rem;
+
+  --sl-color-white: #E9EEF5;
+  --sl-color-gray-1: #DCE3EC;
+  --sl-color-gray-2: #C3CDDA;
+  --sl-color-gray-3: #8291A6;
+  --sl-color-gray-4: #4A5F7C;
+  --sl-color-gray-5: #223A5C;
+  --sl-color-gray-6: #0D1F38;
+  --sl-color-black: #08172B;
+
+  --sl-color-accent-low: #3A2A12;
+  --sl-color-accent: #F0A030;
+  --sl-color-accent-high: #F4B45A;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: #0B2545;
+  --sl-color-gray-1: #18202B;
+  --sl-color-gray-2: #2E3A48;
+  --sl-color-gray-3: #4F5966;
+  --sl-color-gray-4: #8A929C;
+  --sl-color-gray-5: #DEDCD4;
+  --sl-color-gray-6: #F2F1EC;
+  --sl-color-gray-7: #F7F6F2;
+  --sl-color-black: #FAF9F6;
+
+  --sl-color-accent-low: #F7E6D0;
+  --sl-color-accent: #9A5200;
+  --sl-color-accent-high: #5A3000;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.content-panel h1,
+.hero h1 {
+  font-family: var(--tw-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.site-title {
+  font-family: var(--tw-serif);
+  font-weight: 600;
+}
+
+.sl-markdown-content a { text-underline-offset: 3px; }
+
+/* Lab "verify" and "evidence" callouts written as :::tip / :::note keep Starlight asides; no extra colour. */
+
+.site-title { color: var(--sl-color-white); }
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  box-shadow: inset 3px 0 0 var(--sl-color-accent);
+}

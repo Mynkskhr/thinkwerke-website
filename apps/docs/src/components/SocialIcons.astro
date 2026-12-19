@@ -1,0 +1,15 @@
+---
+import Default from "@astrojs/starlight/components/SocialIcons.astro";
+import { SITES } from "@thinkwerke/brand/sites";
+---
+<nav class="tw-sites" aria-label="Thinkwerke sites">
+  <a href={SITES.hub.href}>thinkwerke.com</a>
+  <a href={SITES.aws.href}>AWS</a>
+</nav>
+<Default />
+<style>
+  .tw-sites{display:flex;gap:1.1rem;align-items:center;margin-inline-end:.75rem;padding-inline-end:1rem;border-inline-end:1px solid var(--sl-color-gray-5)}
+  .tw-sites a{font-family:var(--tw-mono);font-size:.82rem;color:var(--sl-color-gray-2);text-decoration:none}
+  .tw-sites a:hover{color:var(--sl-color-white)}
+  @media (max-width:50rem){.tw-sites{display:none}}
+</style>

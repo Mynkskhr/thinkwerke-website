@@ -1,0 +1,21 @@
+{
+  "name": "@thinkwerke/brand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./base.css": "./base.css",
+    "./sites": "./sites.js",
+    "./components/*": "./components/*"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  }
+}
