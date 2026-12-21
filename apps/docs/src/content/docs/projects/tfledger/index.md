@@ -42,6 +42,7 @@ A single Python file, standard library only, released under Apache 2.0. It wraps
 
 - [How the ledger works](/projects/tfledger/how-it-works/): records, the hash chain, and a worked incident query in prose.
 - [Limits and roadmap](/projects/tfledger/limits-and-roadmap/): what it does not claim, and the path to 1.0.
+- [From Terraform runs to identity risk](/identity-risk-engine/terraform-runs/): the planned link to the NHI Identity Risk Engine.
 - The repository also carries a threat model, architecture decision records and a SECURITY.md.
 
 The project write up on the main site is at [thinkwerke.com/work/tfledger](https://thinkwerke.com/work/tfledger/).

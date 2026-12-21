@@ -34,4 +34,4 @@ An AI agent that can call tools, where the model is treated as untrusted and eve
 ## Related
 
 - [Project write up on thinkwerke.com](https://thinkwerke.com/work/agentic-zero-trust/)
-- Identity risk engine, which scores risk for non human and agent identities
+- [NHI Identity Risk Engine](/identity-risk-engine/), which scores risk for non human and agent identities

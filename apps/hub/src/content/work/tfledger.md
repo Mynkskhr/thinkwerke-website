@@ -34,4 +34,6 @@ tfledger does not prevent attacks, it does not verify signatures yet, and it doe
 
 Release v0.6.0 is signed and public, with a threat model, architecture decision records and a security policy in the repository. It has been validated on GitHub Actions with an S3 backend. GitLab CI and OpenTofu are not tested yet.
 
-The path to 1.0 is "record and attest": schema versioning, tests and CI, module recording, anchoring of the head hash, and validation on GitLab CI and OpenTofu. After that come CloudTrail reconciliation, module manifest verification and a link to my identity risk engine, so the blast radius of a run's non human identity can be scored. The full plan is in the [docs](https://docs.thinkwerke.com/projects/tfledger/limits-and-roadmap/).
+The plan is public and runs in order. 0.7 adds schema versioning and a real test suite. 0.8 adds module recording and anchors the head hash. 0.9 proves it on GitLab CI and OpenTofu. 1.0 is "record and attest": a stable, signed release with a ledger format that will not break.
+
+After 1.0, version 1.1 reconciles the ledger with CloudTrail, so what Terraform reported can be checked against what happened in the cloud, and verifies module manifests. Version 1.2 connects tfledger to my [NHI Identity Risk Engine](/work/identity-risk-engine/): each run is a non human identity, and the engine scores which identities matter most when an upstream incident lands. The full plan is in the [docs](https://docs.thinkwerke.com/projects/tfledger/limits-and-roadmap/).

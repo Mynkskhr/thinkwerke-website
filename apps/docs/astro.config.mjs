@@ -35,7 +35,7 @@ export default defineConfig({
           ],
         },
         { label: "Projects", items: [{ label: "tfledger", items: [{ autogenerate: { directory: "projects/tfledger" } }] }] },
-        { label: "BOM Project", items: [{ autogenerate: { directory: "bom" } }] },
+        { label: "Identity Risk Engine", items: [{ autogenerate: { directory: "identity-risk-engine" } }] },
         { label: "Architecture decisions", items: [{ autogenerate: { directory: "decisions" } }] },
         { label: "Threat models", items: [{ autogenerate: { directory: "threat-models" } }] },
         { label: "Runbooks", items: [{ autogenerate: { directory: "runbooks" } }] },
