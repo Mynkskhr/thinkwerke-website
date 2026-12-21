@@ -7,8 +7,9 @@ import { SITES, CONTACT } from "@thinkwerke/brand/sites";
 
 const work = (await getCollection("work", (e) => !e.data.draft))
   .sort((a, b) => a.data.order - b.data.order);
-const flagships = work.filter((w) => w.id !== "bom-project");
-const bom = work.find((w) => w.id === "bom-project");
+const flagships = work.filter((w) => w.id !== "identity-risk-engine");
+const engine = work.find((w) => w.id === "identity-risk-engine");
+const countWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven"][work.length] ?? String(work.length);
 const record = await getContributions();
 
 const statusLabel: Record<string, string> = {
@@ -63,7 +64,7 @@ const invariants = [
   <section id="work" class="tw-section">
     <div class="tw-wrap">
       <p class="tw-eyebrow">Flagship work</p>
-      <h2>Three projects, each with a public output</h2>
+      <h2>{countWord} projects, each with a public output</h2>
       <p class="tw-sub">Every project ends in something anyone can inspect: a repository, a merged change, a paper or a tutorial. Each one has a full write up.</p>
       <div class="cards">
         {flagships.map((w) => (
@@ -78,19 +79,17 @@ const invariants = [
         ))}
       </div>
 
-      {bom && (
-        <a class="bom" href={`/work/${bom.id}/`}>
+      {engine && (
+        <a class="band" href={`/work/${engine.id}/`}>
           <div>
-            <span class="tw-status" data-s={bom.data.status}>{statusLabel[bom.data.status]}</span>
-            <h3>{bom.data.title}</h3>
-            <p>{bom.data.summary}</p>
+            <span class="tw-status" data-s={engine.data.status}>{statusLabel[engine.data.status]}</span>
+            <h3>{engine.data.title}</h3>
+            <p>{engine.data.summary}</p>
           </div>
-          <ul class="bom__tiles">
-            <li><b>SBOM</b>software</li>
-            <li><b>AIBOM</b>models and data</li>
-            <li><b>KBOM</b>Kubernetes</li>
-            <li><b>CBOM</b>cryptography</li>
-            <li><b>OBOM</b>operations</li>
+          <ul class="band__tiles">
+            <li><b>People</b>engineers and administrators</li>
+            <li><b>Non human</b>service accounts, keys and roles</li>
+            <li><b>AI agents</b>delegated, tool calling identities</li>
           </ul>
         </a>
       )}
@@ -132,6 +131,7 @@ const invariants = [
         <aside class="prac__certs">
           <h3>Credentials</h3>
           <ul>
+            <li>CNCF Kubestronaut (KCNA, KCSA, CKA, CKAD, CKS)</li>
             <li>CompTIA SecurityX</li>
             <li>AWS Solutions Architect Professional</li>
             <li>AWS Security Specialty</li>
@@ -203,7 +203,7 @@ const invariants = [
   @media (max-width:940px){.inv{grid-template-columns:1fr 1fr}.inv li{border-right:0;margin-right:0;border-bottom:1px solid var(--tw-line);padding-bottom:20px}}
   @media (max-width:560px){.inv{grid-template-columns:1fr}}
 
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
   @media (max-width:980px){.cards{grid-template-columns:1fr}}
   .card{display:flex;flex-direction:column;gap:12px;background:var(--tw-surface);border:1px solid var(--tw-line);border-radius:var(--tw-radius-lg);padding:28px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:var(--tw-ink);transform:translateY(-2px)}
@@ -213,16 +213,17 @@ const invariants = [
   .card__proves span{display:block;font-family:var(--tw-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-dim);margin-bottom:4px}
   .card__more{font-family:var(--tw-mono);font-size:13px;color:var(--tw-signal-text)}
 
-  .bom{margin-top:20px;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:center;background:#0B2545;color:#FFFFFF;border:1px solid var(--tw-line);border-radius:var(--tw-radius-lg);padding:32px;transition:transform .2s}
-  .bom:hover{transform:translateY(-2px)}
-  .bom h3{color:#FFFFFF;margin:12px 0 8px}
-  .bom p{margin:0;opacity:.82;font-size:16px}
-  .bom .tw-status{color:#F0A030}
-  .bom .tw-status::before{background:#F0A030}
-  .bom__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-  .bom__tiles li{border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:14px 12px;font-size:13.5px;opacity:.92}
-  .bom__tiles b{display:block;font-family:var(--tw-mono);font-size:15px;color:#F0A030;margin-bottom:4px}
-  @media (max-width:980px){.bom{grid-template-columns:1fr}.bom__tiles{grid-template-columns:repeat(3,1fr)}}
+  .band{margin-top:20px;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:center;background:#0B2545;color:#FFFFFF;border:1px solid var(--tw-line);border-radius:var(--tw-radius-lg);padding:32px;transition:transform .2s}
+  .band:hover{transform:translateY(-2px)}
+  .band h3{color:#FFFFFF;margin:12px 0 8px}
+  .band p{margin:0;opacity:.82;font-size:16px}
+  .band .tw-status{color:#F0A030}
+  .band .tw-status::before{background:#F0A030}
+  .band__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .band__tiles li{border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:14px 12px;font-size:13.5px;opacity:.92}
+  .band__tiles b{display:block;font-family:var(--tw-mono);font-size:15px;color:#F0A030;margin-bottom:4px}
+  @media (max-width:980px){.band{grid-template-columns:1fr}}
+  @media (max-width:560px){.band__tiles{grid-template-columns:1fr}}
 
   .rec{border-top:2px solid var(--tw-ink)}
   .rec__row{display:grid;grid-template-columns:280px 140px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--tw-line);align-items:baseline}

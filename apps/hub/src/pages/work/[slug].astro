@@ -28,7 +28,7 @@ const label = { building: "Building", shipping: "Shipping", planned: "Planned" }
         <div><span>What it proves</span>{d.proves}</div>
         <div><span>Stack</span><p class="meta__tags">{d.tags.map((t) => <span class="tw-tag">{t}</span>)}</p></div>
         {d.repo && <div><span>Source</span><a class="tw-link" href={d.repo} rel="noopener">Repository</a></div>}
-        {d.docs && <div><span>Hands on</span><a class="tw-link" href={d.docs}>Lab in the docs</a></div>}
+        {d.docs && <div><span>Hands on</span><a class="tw-link" href={d.docs}>Write up in the docs</a></div>}
       </aside>
     </div>
   </article>
@@ -43,6 +43,6 @@ const label = { building: "Building", shipping: "Shipping", planned: "Planned" }
   @media (max-width:980px){.page__grid{grid-template-columns:1fr}}
   .meta{position:sticky;top:96px;border-top:2px solid var(--tw-ink)}
   .meta div{padding:16px 0;border-bottom:1px solid var(--tw-line);font-size:15.5px;color:var(--tw-text)}
-  .meta span:first-child{display:block;font-family:var(--tw-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-dim);margin-bottom:6px}
+  .meta div > span:first-child{display:block;font-family:var(--tw-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-dim);margin-bottom:6px}
   .meta__tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 </style>
