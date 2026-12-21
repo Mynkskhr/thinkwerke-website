@@ -9,6 +9,7 @@ const work = (await getCollection("work", (e) => !e.data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 const flagships = work.filter((w) => w.id !== "bom-project");
 const bom = work.find((w) => w.id === "bom-project");
+const countWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"][flagships.length] ?? String(flagships.length);
 const record = await getContributions();
 
 const statusLabel: Record<string, string> = {
@@ -63,7 +64,7 @@ const invariants = [
   <section id="work" class="tw-section">
     <div class="tw-wrap">
       <p class="tw-eyebrow">Flagship work</p>
-      <h2>Three projects, each with a public output</h2>
+      <h2>{countWord} projects, each with a public output</h2>
       <p class="tw-sub">Every project ends in something anyone can inspect: a repository, a merged change, a paper or a tutorial. Each one has a full write up.</p>
       <div class="cards">
         {flagships.map((w) => (
@@ -203,7 +204,7 @@ const invariants = [
   @media (max-width:940px){.inv{grid-template-columns:1fr 1fr}.inv li{border-right:0;margin-right:0;border-bottom:1px solid var(--tw-line);padding-bottom:20px}}
   @media (max-width:560px){.inv{grid-template-columns:1fr}}
 
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
   @media (max-width:980px){.cards{grid-template-columns:1fr}}
   .card{display:flex;flex-direction:column;gap:12px;background:var(--tw-surface);border:1px solid var(--tw-line);border-radius:var(--tw-radius-lg);padding:28px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:var(--tw-ink);transform:translateY(-2px)}

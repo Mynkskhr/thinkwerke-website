@@ -34,6 +34,7 @@ export default defineConfig({
             { label: "Agentic zero trust", items: [{ autogenerate: { directory: "labs/agentic-zero-trust" } }] },
           ],
         },
+        { label: "Projects", items: [{ label: "tfledger", items: [{ autogenerate: { directory: "projects/tfledger" } }] }] },
         { label: "BOM Project", items: [{ autogenerate: { directory: "bom" } }] },
         { label: "Architecture decisions", items: [{ autogenerate: { directory: "decisions" } }] },
         { label: "Threat models", items: [{ autogenerate: { directory: "threat-models" } }] },

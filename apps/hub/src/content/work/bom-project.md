@@ -1,6 +1,6 @@
 ---
 title: The BOM Project
-order: 4
+order: 5
 status: building
 summary: One inventory model that ties every project together, from software and models to clusters, cryptography and operations.
 proves: A system can be inventoried completely enough to answer an auditor's questions from data, not interviews.
