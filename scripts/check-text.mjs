@@ -3,7 +3,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const dists = ["apps/hub/dist", "apps/docs/dist", "apps/aws/dist"];
+const dists = ["apps/hub/dist", "apps/docs/dist", "apps/aws/dist", "apps/oss/dist"];
 const rules = [
   { name: "en or em dash", re: /[\u2013\u2014]/ },
   { name: "TODO marker", re: /\bTODO\b/ },

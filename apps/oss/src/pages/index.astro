@@ -1,0 +1,134 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { resolveRef, headline, displayLabel, displayColour, refLabel, type ResolvedRef } from "../lib/github";
+
+const entries = (await getCollection("work", (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(
+  entries.map(async (e) => {
+    const refs = await Promise.all(e.data.refs.map(resolveRef));
+    return { e, refs, state: headline(refs, e.data.status) };
+  }),
+);
+const all: ResolvedRef[] = items.flatMap((i) => i.refs).filter((r) => r.role !== "reviewer");
+const merged = all.filter((r) => r.kind === "pull" && r.state === "merged").length;
+const openPrs = all.filter((r) => r.kind === "pull" && r.state === "open").length;
+const openIssues = all.filter((r) => r.kind === "issue" && r.state === "open").length;
+const allLive = all.length > 0 && all.every((r) => r.live);
+const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const groups = [
+  { id: "detection", title: "Detection and runtime security", blurb: "Rules that catch real behaviour without drowning people in noise." },
+  { id: "supply-chain", title: "Software supply chain", blurb: "Hardened, minimal images for the tools that run security in clusters." },
+  { id: "ai-security", title: "AI and agent security", blurb: "Testing and guarding AI agents that can fetch, read and act." },
+  { id: "own", title: "Projects I maintain", blurb: "Tools I started and look after myself." },
+];
+---
+<Base
+  title="Thinkwerke OSS | Open source security work, explained"
+  description="Open source contributions by Mayank Sekhar in detection, software supply chain and AI agent security, each explained: the gap, the change, why it matters and where it stands."
+>
+  <section class="hero">
+    <div class="tw-wrap">
+      <p class="tw-eyebrow">Open source security work</p>
+      <h1>The fixes, explained.</h1>
+      <p class="tw-lede">Contributions to Falco, Docker Hardened Images, Chainguard malcontent and NVIDIA garak, plus tools I maintain. Each one says what was missing, what I changed, why it matters and where it stands now.</p>
+      <dl class="stats">
+        <div><dt>Merged pull requests</dt><dd>{merged}</dd></div>
+        <div><dt>Pull requests in review</dt><dd>{openPrs}</dd></div>
+        <div><dt>Open proposals</dt><dd>{openIssues}</dd></div>
+      </dl>
+      <p class="stats__note tw-mono">
+        {allLive
+          ? `Counts read from GitHub when this page was built on ${built}. The site rebuilds every week.`
+          : `Built on ${built}. GitHub could not be reached, so some counts show the last known state.`}
+      </p>
+    </div>
+  </section>
+
+  <section id="thread" class="tw-section">
+    <div class="tw-wrap thread">
+      <div>
+        <p class="tw-eyebrow">A common thread</p>
+        <h2>One question, asked three ways</h2>
+      </div>
+      <div class="thread__body">
+        <p>On a cloud machine, one address (169.254.169.254) answers questions about the machine, and it can hand out temporary credentials for the role the machine runs as. Anything that can be tricked into fetching that address can leak them.</p>
+        <p>I have taken that single risk to three different tools: rules that stop an AI coding agent fetching it, detection rules for malware that probes metadata services on more clouds, and a test that checks whether an AI agent can be steered into asking for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="tw-section">
+    <div class="tw-wrap">
+      <p class="tw-eyebrow">Work</p>
+      <h2>Every contribution</h2>
+      {groups.map((g) => {
+        const rows = items.filter((i) => i.e.data.theme === g.id);
+        return rows.length > 0 && (
+          <div class="group">
+            <div class="group__head"><h3>{g.title}</h3><p>{g.blurb}</p></div>
+            <ul class="list">
+              {rows.map(({ e, refs, state }) => (
+                <li>
+                  <a href={`/work/${e.id}/`}>
+                    <span class="list__meta tw-mono">{e.data.project}</span>
+                    <h4>{e.data.title}</h4>
+                    <p>{e.data.summary}</p>
+                    <span class="list__foot">
+                      <span class="tw-status" data-s={displayColour[state]}>{displayLabel[state]}</span>
+                      {refs.map((r) => <span class="tw-tag">#{r.number}</span>)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="approach" class="tw-section">
+    <div class="tw-wrap">
+      <p class="tw-eyebrow">Approach</p>
+      <h2>How I contribute</h2>
+      <ol class="method">
+        <li><b>Find a real gap.</b> A false positive, a missing image, a risk the tool does not yet cover.</li>
+        <li><b>Open an issue first.</b> Describe the gap and my proposed fix, then wait for a maintainer to reply before writing a large change.</li>
+        <li><b>Keep the change small.</b> One pull request, one idea, tested before I ask anyone to review it.</li>
+        <li><b>Answer the review.</b> Maintainers know the project better than I do, so their feedback wins.</li>
+        <li><b>Say where it stands.</b> Status on this site comes from GitHub, not from me.</li>
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero{padding:88px 0 72px}
+  .hero h1{max-width:14ch;margin-bottom:24px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:48px 0 0;border-top:2px solid var(--tw-ink);max-width:720px}
+  .stats div{padding:20px 20px 0 0}
+  .stats dt{font-family:var(--tw-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tw-dim);order:2}
+  .stats div{display:flex;flex-direction:column}
+  .stats dd{margin:0;font-family:var(--tw-serif);font-size:56px;line-height:1;color:var(--tw-ink);order:1;margin-bottom:8px}
+  .stats__note{font-size:12.5px;color:var(--tw-dim);margin-top:20px}
+  @media (max-width:560px){.stats{grid-template-columns:1fr}.stats dd{font-size:44px}}
+  .thread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px;align-items:start}
+  .thread__body p{color:var(--tw-muted);font-size:18px;margin:0 0 16px}
+  @media (max-width:860px){.thread{grid-template-columns:1fr;gap:20px}}
+  .group{margin-top:48px}
+  .group__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:4px}
+  .group__head h3{font-size:24px;margin:0}
+  .group__head p{margin:0;color:var(--tw-muted)}
+  .list{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--tw-ink)}
+  .list li a{display:block;padding:22px 0;border-bottom:1px solid var(--tw-line)}
+  .list li a:hover h4{color:var(--tw-signal-text)}
+  .list__meta{font-size:12.5px;color:var(--tw-dim)}
+  .list h4{font-family:var(--tw-serif);font-size:22px;margin:6px 0 8px;color:var(--tw-ink)}
+  .list p{color:var(--tw-muted);margin:0 0 12px;max-width:72ch}
+  .list__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .method{margin:32px 0 0;padding:0;list-style:none;counter-reset:m;border-top:2px solid var(--tw-ink);max-width:820px}
+  .method li{counter-increment:m;padding:16px 0 16px 48px;border-bottom:1px solid var(--tw-line);position:relative;color:var(--tw-muted)}
+  .method li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:17px;font-family:var(--tw-mono);font-size:13px;color:var(--tw-signal-text)}
+  .method b{color:var(--tw-ink)}
+</style>
