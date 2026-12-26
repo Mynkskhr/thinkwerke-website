@@ -3,6 +3,7 @@ export const SITES = {
   hub: { label: "Thinkwerke", href: "https://thinkwerke.com" },
   docs: { label: "Docs", href: "https://docs.thinkwerke.com" },
   aws: { label: "AWS", href: "https://aws.thinkwerke.com" },
+  oss: { label: "OSS", href: "https://oss.thinkwerke.com" },
 };
 
 export const CONTACT = {
