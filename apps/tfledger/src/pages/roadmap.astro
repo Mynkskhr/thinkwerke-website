@@ -14,13 +14,6 @@ const releases: { v: string; name: string; status: Status; goal: string; items: 
 ];
 const label: Record<Status, string> = { shipped: "Shipped", planned: "Planned", later: "Later" };
 const colour: Record<Status, string> = { shipped: "shipping", planned: "building", later: "closed" };
-const notClaimed = [
-  "It does not prevent attacks. It records what ran.",
-  "It does not verify signatures yet.",
-  "It does not certify modules as secure.",
-  "It cannot see the cloud side until 1.1.",
-  "It does not see runs executed on a vendor's remote workers.",
-];
 ---
 <Base title="tfledger roadmap" description="The path from the signed 0.6.0 release to 1.0 and the identity risk engine link, ordered by what must be true first, with the limits stated.">
   <section class="tw-wrap top">
@@ -39,11 +32,7 @@ const notClaimed = [
         </li>
       ))}
     </ol>
-    <div class="nc">
-      <h2>What it does not claim</h2>
-      <ul>{notClaimed.map((n) => <li>{n}</li>)}</ul>
-      <p>Validated today on GitHub Actions with an S3 backend. GitLab CI and OpenTofu are untested until 0.9.</p>
-    </div>
+    <p class="join">Want something on this list sooner, or something that is not on it? <a class="tw-link" href="/contribute/">Contribute or request a feature</a>.</p>
   </section>
 </Base>
 <style>
@@ -57,8 +46,5 @@ const notClaimed = [
   .goal{margin:0 0 12px;color:var(--tw-ink)}
   .rel ul{margin:0;padding-left:20px;color:var(--tw-muted)}
   .rel ul li{padding:2px 0}
-  .nc{margin-top:56px;padding:28px;border:1px solid var(--tw-line);border-left:3px solid var(--tw-signal);background:var(--tw-surface-2);max-width:900px}
-  .nc h2{font-size:22px;margin:0 0 12px}
-  .nc ul{margin:0 0 12px;padding-left:20px;color:var(--tw-muted)}
-  .nc p{margin:0;color:var(--tw-ink)}
+  .join{margin-top:48px;font-size:18px;color:var(--tw-muted)}
 </style>

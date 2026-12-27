@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT } from "@thinkwerke/brand/sites";
+
+const repo = "https://github.com/mayanksekhar/tfledger";
+const ways = [
+  {
+    t: "Report a bug",
+    d: "Something recorded wrongly, a run that was missed, a chain that failed to verify when it should not have.",
+    help: "Say which tfledger version, which CI system, which backend and which Terraform or OpenTofu version. Paste the command you ran and the output.",
+    cta: "Open a bug report",
+    href: `${repo}/issues/new`,
+  },
+  {
+    t: "Request a feature",
+    d: "A field you wish each record held, a query you could not answer after an incident, an export your auditors want.",
+    help: "Describe the question you were trying to answer, not only the feature. The question decides whether it belongs in the ledger.",
+    cta: "Open a feature request",
+    href: `${repo}/issues/new`,
+  },
+  {
+    t: "Validate an environment",
+    d: "Today tfledger is proven on GitHub Actions with an S3 backend. Other CI systems, other backends and OpenTofu are untested.",
+    help: "Run it in your setup and tell me what happened, including when it worked. A working report is as useful as a failing one.",
+    cta: "Share a result",
+    href: `${repo}/issues/new`,
+  },
+  {
+    t: "Contribute code or docs",
+    d: "Fixes, tests that run against a stub terraform, clearer documentation.",
+    help: "Open an issue first for anything bigger than a small fix, so we agree the approach before you write it.",
+    cta: "Browse the repository",
+    href: repo,
+  },
+  {
+    t: "Report a vulnerability",
+    d: "A flaw in tfledger itself, such as a way to forge or silently alter the ledger.",
+    help: "Please do not use a public issue. Follow the security policy in the repository.",
+    cta: "Read the security policy",
+    href: `${repo}/security/policy`,
+  },
+  {
+    t: "Talk to me",
+    d: "Using it in a team, a use case that does not fit, a research angle, or a collaboration.",
+    help: "Email is best for anything that is not a bug or a feature.",
+    cta: "Send an email",
+    href: `mailto:${CONTACT.email}?subject=tfledger`,
+  },
+];
+const rules = [
+  ["No third party dependencies", "tfledger stays one file on the standard library. A change that adds a dependency will not be merged."],
+  ["No secret values in a record", "The ledger stores the type of credential, never the credential. Redact account details in anything you post publicly."],
+  ["Keep the claims narrow", "A change should make the tool more accurate, not sound more secure. Documentation states only what is true and tested."],
+  ["Say what you tested", "Name the environment a change was run in. Anything untested is labelled untested."],
+];
+---
+<Base title="Contribute to tfledger" description="Report a bug, request a feature, validate an environment, contribute code or report a vulnerability for tfledger, the Terraform and OpenTofu run ledger.">
+  <section class="tw-wrap top">
+    <p class="tw-eyebrow">Contribute</p>
+    <h1>Help decide what it records next</h1>
+    <p class="tw-lede">tfledger is pre 1.0 and open source under Apache 2.0. The most useful input right now is evidence from setups I have not run, and the incident questions you could not answer.</p>
+    <ul class="ways">
+      {ways.map((w) => (
+        <li>
+          <h2>{w.t}</h2>
+          <p>{w.d}</p>
+          <p class="help"><b>What helps.</b> {w.help}</p>
+          <a class="tw-link" href={w.href} rel="noopener">{w.cta}</a>
+        </li>
+      ))}
+    </ul>
+    <h2 class="rh">Ground rules</h2>
+    <ol class="rules">
+      {rules.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+    </ol>
+  </section>
+</Base>
+<style>
+  .top{padding:72px 28px 96px}
+  .ways{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  @media (max-width:860px){.ways{grid-template-columns:1fr}}
+  .ways li{display:flex;flex-direction:column;gap:10px;padding:26px;border:1px solid var(--tw-line);border-top:3px solid var(--tw-signal);border-radius:10px;background:var(--tw-surface)}
+  .ways h2{font-size:23px;margin:0}
+  .ways p{margin:0;color:var(--tw-muted)}
+  .ways .help{color:var(--tw-ink)}
+  .ways .tw-link{margin-top:auto;padding-top:6px;align-self:flex-start}
+  .rh{margin:64px 0 0;font-size:28px}
+  .rules{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid var(--tw-ink);counter-reset:r;max-width:900px}
+  .rules li{counter-increment:r;display:grid;grid-template-columns:48px 260px 1fr;gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--tw-line)}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--tw-mono);font-size:13px;color:var(--tw-signal-text);padding-top:3px}
+  .rules b{color:var(--tw-ink)}
+  .rules span{color:var(--tw-muted)}
+  @media (max-width:760px){.rules li{grid-template-columns:36px 1fr}.rules span{grid-column:2}}
+</style>
