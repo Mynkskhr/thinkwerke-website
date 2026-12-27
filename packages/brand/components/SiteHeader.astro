@@ -4,18 +4,15 @@ import { SITES } from "../sites.js";
 
 interface Link { label: string; href: string }
 interface Props {
-  site: "hub" | "aws" | "oss";
+  site: "hub" | "aws" | "oss" | "tfledger";
   links: Link[];
   cta?: Link;
 }
 const { site, links, cta } = Astro.props;
 const home = site === "hub" ? "/" : "/";
-const suffix = site === "aws" ? "AWS" : site === "oss" ? "OSS" : undefined;
-const others = site === "hub"
-  ? [SITES.docs, SITES.aws, SITES.oss]
-  : site === "aws"
-    ? [SITES.hub, SITES.docs, SITES.oss]
-    : [SITES.hub, SITES.docs, SITES.aws];
+const suffix = site === "aws" ? "AWS" : site === "oss" ? "OSS" : site === "tfledger" ? "tfledger" : undefined;
+const order = ["hub", "docs", "aws", "oss", "tfledger"] as const;
+const others = order.filter((k) => k !== site).map((k) => SITES[k]);
 ---
 <header class="tw-header">
   <div class="tw-wrap tw-header__bar">

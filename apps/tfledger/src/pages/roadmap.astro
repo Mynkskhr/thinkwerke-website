@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+
+type Status = "shipped" | "planned" | "later";
+const releases: { v: string; name: string; status: Status; goal: string; items: string[] }[] = [
+  { v: "0.6.0", name: "Signed release, today", status: "shipped", goal: "A tool others can read, run and check.", items: ["Signed release and tag", "Threat model and security policy", "Architecture decision records", "Sample report", "Pinned CI actions and Dependabot"] },
+  { v: "0.7", name: "A stable foundation", status: "planned", goal: "Make the format safe to build on.", items: ["Schema versioning, with an algorithm prefix on every hash", "Room reserved for run identity", "Tests against a stub terraform, run in CI", "Dependency updates read, not merged blind"] },
+  { v: "0.8", name: "More evidence, anchored", status: "planned", goal: "Close the limit the hash chain cannot close alone.", items: ["Module recording: source, version and content hash", "Head hash anchored and signed outside the ledger", "A frozen command line with documented exit codes"] },
+  { v: "0.9", name: "More places, proven", status: "planned", goal: "Claim only what has run.", items: ["GitLab CI validated on a real runner", "OpenTofu validated, tests run against both tools", "Docs, threat model and README brought up to date"] },
+  { v: "1.0", name: "Record and attest", status: "planned", goal: "A stable ledger that records and attests every run. It verifies and blocks nothing yet.", items: ["Release candidate and clean install smoke test", "Signed 1.0 tag", "A ledger written by 0.6 still verifies", "The README lists only limits that are true"] },
+  { v: "1.1", name: "Reconcile with the cloud", status: "planned", goal: "See what the credential did, not only what Terraform said.", items: ["CloudTrail reconciliation, matched by session", "Module manifest verification", "Identity export: one record per run, no secret values"] },
+  { v: "1.2", name: "Connect to the identity risk engine", status: "planned", goal: "Turn an incident into an order of work.", items: ["Engine ingests run records and joins IAM inventory", "Every score keeps the ledger head hash it came from", "Exposure estimated, never presented as proof of misuse"] },
+  { v: "Later", name: "Not scheduled", status: "later", goal: "Worth doing once the core is trusted.", items: ["Match past runs against vulnerability sources and alert", "An incident mode for faster queries", "Ship ledgers to S3 with Object Lock", "A package on PyPI"] },
+];
+const label: Record<Status, string> = { shipped: "Shipped", planned: "Planned", later: "Later" };
+const colour: Record<Status, string> = { shipped: "shipping", planned: "building", later: "closed" };
+const notClaimed = [
+  "It does not prevent attacks. It records what ran.",
+  "It does not verify signatures yet.",
+  "It does not certify modules as secure.",
+  "It cannot see the cloud side until 1.1.",
+  "It does not see runs executed on a vendor's remote workers.",
+];
+---
+<Base title="tfledger roadmap" description="The path from the signed 0.6.0 release to 1.0 and the identity risk engine link, ordered by what must be true first, with the limits stated.">
+  <section class="tw-wrap top">
+    <p class="tw-eyebrow">Roadmap</p>
+    <h1>Ordered by what must be true first</h1>
+    <p class="tw-lede">Versions describe the order of work, not dates. A feature moves only when something under it has to land first.</p>
+    <ol class="rel">
+      {releases.map((r) => (
+        <li>
+          <div class="rel__v"><b class="tw-mono">{r.v}</b><span class="tw-status" data-s={colour[r.status]}>{label[r.status]}</span></div>
+          <div>
+            <h2>{r.name}</h2>
+            <p class="goal">{r.goal}</p>
+            <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="nc">
+      <h2>What it does not claim</h2>
+      <ul>{notClaimed.map((n) => <li>{n}</li>)}</ul>
+      <p>Validated today on GitHub Actions with an S3 backend. GitLab CI and OpenTofu are untested until 0.9.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .top{padding:72px 28px 96px}
+  .rel{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid var(--tw-ink);max-width:900px}
+  .rel>li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--tw-line)}
+  @media (max-width:640px){.rel>li{grid-template-columns:1fr;gap:10px}}
+  .rel__v{display:flex;flex-direction:column;gap:8px}
+  .rel__v b{font-size:22px;color:var(--tw-ink)}
+  .rel h2{font-size:24px;margin:0 0 4px}
+  .goal{margin:0 0 12px;color:var(--tw-ink)}
+  .rel ul{margin:0;padding-left:20px;color:var(--tw-muted)}
+  .rel ul li{padding:2px 0}
+  .nc{margin-top:56px;padding:28px;border:1px solid var(--tw-line);border-left:3px solid var(--tw-signal);background:var(--tw-surface-2);max-width:900px}
+  .nc h2{font-size:22px;margin:0 0 12px}
+  .nc ul{margin:0 0 12px;padding-left:20px;color:var(--tw-muted)}
+  .nc p{margin:0;color:var(--tw-ink)}
+</style>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+const story = (await getCollection("story")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="The tfledger product story" description="How tfledger is being designed and taken forward, chapter by chapter, including what it chooses not to do.">
+  <section class="tw-wrap top">
+    <p class="tw-eyebrow">Product story</p>
+    <h1>Why it exists, and how it is being built</h1>
+    <p class="tw-lede">Six short chapters on the decisions behind tfledger, including the ones that say no.</p>
+    <ol class="list">
+      {story.map((s, n) => (
+        <li><a href={`/story/${s.id}/`}><span class="tw-mono">{String(n + 1).padStart(2, "0")}</span><div><h2>{s.data.title}</h2><p>{s.data.summary}</p></div></a></li>
+      ))}
+    </ol>
+  </section>
+</Base>
+<style>
+  .top{padding:72px 28px 96px}
+  .list{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid var(--tw-ink);max-width:860px}
+  .list a{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:24px 0;border-bottom:1px solid var(--tw-line);color:inherit}
+  .list a:hover h2{color:var(--tw-signal-text)}
+  .list .tw-mono{font-size:13px;color:var(--tw-signal-text);padding-top:8px}
+  .list h2{font-size:26px;margin:0 0 6px}
+  .list p{margin:0;color:var(--tw-muted)}
+</style>

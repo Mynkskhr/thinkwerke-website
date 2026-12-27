@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tfledger.thinkwerke.com/sitemap-index.xml
