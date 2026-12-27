@@ -112,7 +112,7 @@ const invariants = [
           </div>
         ))}
       </div>
-      <p class="rec__more"><a class="tw-link" href="https://github.com/mayanksekhar/oss-contributions" rel="noopener">Full contribution log on GitHub</a></p>
+      <p class="rec__more"><a class="tw-link" href="https://github.com/mayanksekhar/oss-contributions" rel="noopener">Full contribution log on GitHub</a> &middot; <a class="tw-link" href={SITES.oss.href}>Each contribution explained</a></p>
     </div>
   </section>
 
@@ -162,6 +162,16 @@ const invariants = [
           <span class="tw-mono">aws.thinkwerke.com</span>
           <h3>AWS security architecture</h3>
           <p>Landing zones, security services, Bedrock and EKS, each with Terraform, a diagram and a Well Architected mapping.</p>
+        </a>
+        <a href={SITES.oss.href}>
+          <span class="tw-mono">oss.thinkwerke.com</span>
+          <h3>Open source work, explained</h3>
+          <p>Contributions to Falco, Docker Hardened Images, malcontent and garak. Each one says what was missing, what changed and where it stands, with live status from GitHub.</p>
+        </a>
+        <a href={SITES.tfledger.href}>
+          <span class="tw-mono">tfledger.thinkwerke.com</span>
+          <h3>tfledger product notes</h3>
+          <p>The gap behind the Terraform run ledger, pinned incidents, the architecture and the road to 1.0.</p>
         </a>
       </div>
     </div>

@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+The roadmap is also drawn as diagrams on [tfledger.thinkwerke.com](https://tfledger.thinkwerke.com/roadmap/).
+
 ## What tfledger does not claim
 
 - **It does not prevent attacks.** It records what ran. A compromised provider still runs.

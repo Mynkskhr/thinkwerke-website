@@ -7,7 +7,8 @@ summary: "A ledger of Terraform and OpenTofu runs, so a team can answer who chan
 status: maintained
 links:
   - { label: "Repository", url: "https://github.com/mayanksekhar/tfledger" }
-  - { label: "Documentation", url: "https://docs.thinkwerke.com" }
+  - { label: "Product notes and pinned incidents", url: "https://tfledger.thinkwerke.com" }
+  - { label: "Documentation", url: "https://docs.thinkwerke.com/projects/tfledger/" }
 ---
 ## The gap
 

@@ -45,4 +45,4 @@ A single Python file, standard library only, released under Apache 2.0. It wraps
 - [From Terraform runs to identity risk](/identity-risk-engine/terraform-runs/): the planned link to the NHI Identity Risk Engine.
 - The repository also carries a threat model, architecture decision records and a SECURITY.md.
 
-The project write up on the main site is at [thinkwerke.com/work/tfledger](https://thinkwerke.com/work/tfledger/).
+The project write up on the main site is at [thinkwerke.com/work/tfledger](https://thinkwerke.com/work/tfledger/). The product story, pinned incidents, architecture and roadmap diagrams are at [tfledger.thinkwerke.com](https://tfledger.thinkwerke.com).
