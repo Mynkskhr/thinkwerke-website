@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
+<title id="t">Alarming: matching vulnerability data against the ledger</title><desc id="d">Later work. Public vulnerability databases and vendor feeds are downloaded and compared with recorded runs. A match raises an alert and feeds an AI agent that summarises impact and proposes next steps.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B2545"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC7C00"/></marker>
+</defs>
+<rect width="1200" height="600" fill="#FFFFFF"/>
+<rect x="40" y="60" width="270" height="170" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="56" y="88" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Vulnerability databases</text>
+<text x="56" y="114" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">NVD</text>
+<text x="56" y="136" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">GitHub advisories</text>
+<text x="56" y="158" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">ENISA EU database</text>
+<text x="56" y="180" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">OSV</text>
+<rect x="60" y="102" width="0" height="0" fill="none"/><rect x="60" y="102" width="0" height="0" fill="none"/><rect x="60" y="102" width="0" height="0" fill="none"/><rect x="60" y="102" width="0" height="0" fill="none"/><rect x="40" y="270" width="270" height="110" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="56" y="298" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Vendor and threat feeds</text>
+<text x="56" y="324" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Recorded Future, IBM, Microsoft</text>
+<text x="56" y="346" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Oracle, HashiCorp and more</text>
+<rect x="400" y="150" width="250" height="260" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="416" y="178" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Matcher</text>
+<text x="416" y="204" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">A separate command.</text>
+<text x="416" y="226" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Reads downloaded data,</text>
+<text x="416" y="248" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">so the ledger core stays</text>
+<text x="416" y="270" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">offline.</text>
+<text x="416" y="292" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568"></text>
+<text x="416" y="314" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Question it answers:</text>
+<text x="416" y="336" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">which past runs used an</text>
+<text x="416" y="358" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">affected binary, provider</text>
+<text x="416" y="380" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">or module?</text>
+<text x="636" y="178" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#DC7C00" letter-spacing="1">LATER</text>
+<path d="M310 145 H350 V215 H398" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<path d="M310 325 H398" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<ellipse cx="525" cy="500" rx="110" ry="14" fill="#F4F2EC" stroke="#0B2545" stroke-width="2"/><rect x="415" y="500" width="220" height="50" fill="#F4F2EC" stroke="none"/><path d="M415 500 V548 A110 14 0 0 0 635 548 V500" fill="#F4F2EC" stroke="#0B2545" stroke-width="2"/><ellipse cx="525" cy="500" rx="110" ry="14" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+<text x="525" y="535" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B2545">tfledger ledger</text>
+<path d="M525 486 V412" fill="none" stroke="#0B2545" stroke-width="2" marker-end="url(#a)"/>
+<text x="537" y="455" text-anchor="start" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#4A5568">recorded runs</text>
+<rect x="740" y="90" width="260" height="120" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="756" y="118" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Alerts</text>
+<text x="756" y="144" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Affected runs, with the</text>
+<text x="756" y="166" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">backend and credential type</text>
+<rect x="740" y="280" width="260" height="190" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="756" y="308" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Agent</text>
+<text x="756" y="334" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Summarises impact and</text>
+<text x="756" y="356" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">proposes what to review</text>
+<text x="756" y="378" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">first. A person decides.</text>
+<text x="756" y="400" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Needs the identity engine</text>
+<text x="756" y="422" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">for the order of work.</text>
+<path d="M650 250 H700 V150 H738" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<path d="M650 300 H700 V375 H738" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="40" y="582" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="13.5" font-style="italic" fill="#4A5568">Common vulnerability data, scanned against the ledger report.</text>
+</svg>

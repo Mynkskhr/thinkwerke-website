@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730" role="img" aria-labelledby="t d">
+<title id="t">How tfledger fits around a Terraform run</title><desc id="d">A Terraform or OpenTofu run is built from your repository and upstream sources. tfledger writes one record per run into a hash chained ledger. Planned work adds an outside anchor for the head hash, reconciliation with the cloud account, and a link to the identity risk engine.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B2545"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC7C00"/></marker>
+</defs>
+<rect width="1200" height="730" fill="#FFFFFF"/>
+<rect x="40" y="60" width="250" height="190" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+<text x="56" y="88" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Your repository</text>
+<text x="56" y="114" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Provider versions</text>
+<text x="56" y="136" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Modules</text>
+<text x="56" y="158" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Lock file</text>
+<text x="56" y="180" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Custom code</text>
+<rect x="340" y="46" width="290" height="218" rx="14" fill="#F4F2EC" stroke="#DC7C00" stroke-width="2.5"/>
+<text x="356" y="70" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#DC7C00">TFLEDGER WRAPPER</text>
+<rect x="360" y="84" width="250" height="150" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+<text x="376" y="112" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Terraform or OpenTofu run</text>
+<text x="376" y="138" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">init, plan, apply</text>
+<text x="376" y="160" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Uses your cloud credential</text>
+<rect x="700" y="60" width="260" height="190" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+<text x="716" y="88" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Upstream sources</text>
+<text x="716" y="114" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Registry and module sources</text>
+<text x="716" y="136" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Provider builds</text>
+<text x="716" y="158" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Signing keys</text>
+<rect x="716" y="196" width="228" height="40" rx="8" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="830" y="214" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="13" fill="#DC7C00" font-weight="700">Signature checks: not built</text>
+<text x="830" y="230" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5568">Records the hash for now</text>
+<path d="M290 150 H358" fill="none" stroke="#0B2545" stroke-width="2" marker-end="url(#a)"/>
+<text x="324" y="132" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#4A5568">defines</text>
+<path d="M700 150 H612" fill="none" stroke="#0B2545" stroke-width="2" marker-end="url(#a)"/>
+<text x="656" y="132" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#4A5568">downloads</text>
+<rect x="340" y="330" width="450" height="145" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+<text x="356" y="358" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Ledger</text>
+<text x="774" y="358" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1" fill="#0B2545">0.6.0 SHIPPED</text>
+<rect x="358" y="376" width="96" height="40" rx="6" fill="#F4F2EC" stroke="#0B2545" stroke-width="1.6"/><text x="406" y="401" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" fill="#0B2545">Record 1</text>
+<path d="M454 396 H476" stroke="#0B2545" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="476" y="376" width="96" height="40" rx="6" fill="#F4F2EC" stroke="#0B2545" stroke-width="1.6"/><text x="524" y="401" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" fill="#0B2545">Record 2</text>
+<path d="M572 396 H594" stroke="#0B2545" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="594" y="376" width="96" height="40" rx="6" fill="#F4F2EC" stroke="#0B2545" stroke-width="1.6"/><text x="642" y="401" text-anchor="middle" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" fill="#0B2545">Record 3</text>
+<text x="358" y="440" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="13.5" fill="#4A5568">Each record holds the hash of the one before.</text><text x="358" y="460" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="13.5" fill="#4A5568">Credential type only, never a secret.</text>
+<path d="M712 396 H730" stroke="#0B2545" stroke-width="1.6" marker-end="url(#a)"/><text x="737" y="401" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0B2545">head</text>
+<path d="M485 234 V330" fill="none" stroke="#0B2545" stroke-width="2" marker-end="url(#a)"/>
+<text x="497" y="290" text-anchor="start" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#4A5568">one record per run</text>
+<rect x="830" y="330" width="330" height="130" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="846" y="358" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Head hash, kept outside</text>
+<text x="846" y="384" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Stored and signed where the</text>
+<text x="846" y="406" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">ledger writer cannot reach</text>
+<text x="1146" y="358" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#DC7C00" letter-spacing="1">0.8 PLANNED</text>
+<path d="M790 395 H828" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<rect x="830" y="500" width="330" height="150" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="846" y="528" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Identity risk engine</text>
+<text x="846" y="554" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Joins run records with IAM</text>
+<text x="846" y="576" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">inventory and scores each</text>
+<text x="846" y="598" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">identity. Estimates, never proves.</text>
+<text x="1146" y="528" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#DC7C00" letter-spacing="1">1.2 PLANNED</text>
+<path d="M650 475 V575 H828" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="660" y="540" text-anchor="start" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#DC7C00">identity export (1.1)</text>
+<rect x="40" y="500" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#DC7C00" stroke-dasharray="7 5" stroke-width="2"/>
+<text x="56" y="528" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0B2545">Cloud account</text>
+<text x="56" y="554" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">Where the damage happens.</text>
+<text x="56" y="576" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">The weakest point:</text>
+<text x="56" y="598" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="15" fill="#4A5568">the ledger cannot see it yet.</text>
+<text x="326" y="528" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#DC7C00" letter-spacing="1">1.1 PLANNED</text>
+<path d="M358 215 H314 V470 H190 V498" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="306" y="350" text-anchor="end" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#DC7C00">credential acts here</text>
+<path d="M340 590 H520 V477" fill="none" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="352" y="582" text-anchor="start" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#DC7C00">CloudTrail reconciliation</text>
+<line x1="40" y1="702" x2="84" y2="702" stroke="#0B2545" stroke-width="2"/><text x="94" y="707" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" fill="#4A5568">Built and released</text>
+<line x1="260" y1="702" x2="304" y2="702" stroke="#DC7C00" stroke-width="2" stroke-dasharray="7 5"/><text x="314" y="707" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="14" fill="#4A5568">Planned, not built</text>
+</svg>
