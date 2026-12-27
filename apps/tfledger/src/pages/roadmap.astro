@@ -20,6 +20,11 @@ const colour: Record<Status, string> = { shipped: "shipping", planned: "building
     <p class="tw-eyebrow">Roadmap</p>
     <h1>Ordered by what must be true first</h1>
     <p class="tw-lede">Versions describe the order of work, not dates. A feature moves only when something under it has to land first.</p>
+    <figure class="fig">
+      <h2>How it fits together</h2>
+      <p class="cap">A run is built from your repository and upstream sources. tfledger writes one record per run. Dashed orange items are planned, not built.</p>
+      <a href="/diagrams/run-and-ledger.svg"><img src="/diagrams/run-and-ledger.svg" width="1200" height="730" alt="Diagram. Your repository and upstream sources feed a Terraform or OpenTofu run, wrapped by tfledger. Each run writes a record into a hash chained ledger, which is released today. Planned: the head hash is kept and signed outside the ledger (0.8), the ledger is reconciled with the cloud account through CloudTrail (1.1), and an identity export feeds the identity risk engine (1.2)." /></a>
+    </figure>
     <ol class="rel">
       {releases.map((r) => (
         <li>
@@ -32,6 +37,11 @@ const colour: Record<Status, string> = { shipped: "shipping", planned: "building
         </li>
       ))}
     </ol>
+    <figure class="fig">
+      <h2>Later: alarming</h2>
+      <p class="cap">Not scheduled. Public vulnerability data and vendor feeds are compared with past runs, and a match raises an alert. The core ledger stays offline.</p>
+      <a href="/diagrams/alarming.svg"><img src="/diagrams/alarming.svg" width="1200" height="600" alt="Diagram. Vulnerability databases (NVD, GitHub advisories, the ENISA EU database, OSV) and vendor and threat feeds go into a separate matcher command. The matcher compares them with recorded runs from the tfledger ledger and produces alerts and input for an agent that summarises impact and proposes what to review first." /></a>
+    </figure>
     <p class="join">Want something on this list sooner, or something that is not on it? <a class="tw-link" href="/contribute/">Contribute or request a feature</a>.</p>
   </section>
 </Base>
@@ -47,4 +57,8 @@ const colour: Record<Status, string> = { shipped: "shipping", planned: "building
   .rel ul{margin:0;padding-left:20px;color:var(--tw-muted)}
   .rel ul li{padding:2px 0}
   .join{margin-top:48px;font-size:18px;color:var(--tw-muted)}
+  .fig{margin:48px 0 0;max-width:1200px}
+  .fig h2{font-size:26px;margin:0 0 6px}
+  .cap{margin:0 0 16px;color:var(--tw-muted);max-width:70ch}
+  .fig img{display:block;width:100%;height:auto;border:1px solid var(--tw-line);border-radius:10px;background:#fff}
 </style>
