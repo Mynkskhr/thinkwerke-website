@@ -30,7 +30,7 @@ Set `TW_OFFLINE=1` to skip the GitHub API calls for the public record during loc
 ## Verify a deploy
 
 ```bash
-curl -sI https://thinkwerke.com | grep -iE 'strict-transport|content-security|x-frame'
+curl -sI https://thinkwerke.com | grep -iE 'strict|content-sec|x-frame'
 curl -s https://thinkwerke.com/.well-known/security.txt
 curl -s https://thinkwerke.com/sbom.cdx.json | head -c 300
 ```

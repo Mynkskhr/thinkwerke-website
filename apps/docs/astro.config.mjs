@@ -9,6 +9,14 @@ export default defineConfig({
       description: "Hands on labs, architecture decisions, threat models and runbooks for the Thinkwerke projects.",
       logo: { src: "./src/assets/logo.svg", alt: "Thinkwerke" },
       favicon: "/favicon.svg",
+      expressiveCode: { defaultProps: { wrap: true } },
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: "https://docs.thinkwerke.com/og.png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://docs.thinkwerke.com/og.png" } },
+        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+      ],
       customCss: [
         "@thinkwerke/brand/fonts.css",
         "@thinkwerke/brand/tokens.css",
