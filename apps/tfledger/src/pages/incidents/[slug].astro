@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const all = await getCollection("incidents");
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title} | tfledger`} description={d.summary}>
+  <article class="tw-wrap page">
+    <a class="back tw-mono" href="/#gap">All pinned incidents</a>
+    <header class="head">
+      <p class="tw-eyebrow">{d.kicker} &middot; {d.date}</p>
+      <h1>{d.title}</h1>
+      <p class="tw-lede">{d.summary}</p>
+      <p class="gapline"><b>The gap.</b> {d.gap}</p>
+    </header>
+    <div class="grid">
+      <div class="tw-prose"><Content /></div>
+      <aside class="meta">
+        <div>
+          <span>Key facts</span>
+          <dl>{d.facts.map((f) => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}</dl>
+        </div>
+        <div>
+          <span>Timeline</span>
+          <ol class="tl">{d.timeline.map((t) => <li><b class="tw-mono">{t.when}</b><p>{t.what}</p></li>)}</ol>
+        </div>
+        <div>
+          <span>Sources</span>
+          <ul class="src">{d.sources.map((s) => <li><a class="tw-link" href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>
+<style>
+  .page{padding:56px 28px 96px}
+  .back{font-size:13.5px;color:var(--tw-signal-text)}
+  .back::before{content:"\2190  "}
+  .head{margin:28px 0 48px;max-width:860px}
+  .head h1{font-size:clamp(34px,4.4vw,52px);margin:0 0 18px}
+  .gapline{margin:24px 0 0;padding:16px 20px;border-left:3px solid var(--tw-signal);background:var(--tw-surface-2);max-width:70ch}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
+  @media (max-width:1020px){.grid{grid-template-columns:1fr}}
+  .meta{position:sticky;top:96px;border-top:2px solid var(--tw-ink)}
+  @media (max-width:1020px){.meta{position:static}}
+  .meta>div{padding:16px 0;border-bottom:1px solid var(--tw-line);font-size:15px}
+  .meta>div>span{display:block;font-family:var(--tw-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tw-dim);margin-bottom:10px}
+  dl{margin:0}
+  dt{font-weight:600;color:var(--tw-ink);margin-top:8px}
+  dd{margin:2px 0 0;color:var(--tw-muted)}
+  .tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--tw-line)}
+  .tl li{margin:0 0 14px;position:relative}
+  .tl li::before{content:"";position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tw-signal)}
+  .tl b{font-size:12.5px;color:var(--tw-ink)}
+  .tl p{margin:2px 0 0;color:var(--tw-muted);font-size:14.5px}
+  .src{list-style:none;margin:0;padding:0}
+  .src li{padding:3px 0}
+</style>

@@ -15,7 +15,8 @@
     "dev:docs": "npm run dev -w @thinkwerke/docs",
     "dev:aws": "npm run dev -w @thinkwerke/aws",
     "dev:oss": "npm run dev -w @thinkwerke/oss",
-    "build": "npm run build -w @thinkwerke/hub && npm run build -w @thinkwerke/docs && npm run build -w @thinkwerke/aws && npm run build -w @thinkwerke/oss",
+    "dev:tfledger": "npm run dev -w @thinkwerke/tfledger",
+    "build": "npm run build -w @thinkwerke/hub && npm run build -w @thinkwerke/docs && npm run build -w @thinkwerke/aws && npm run build -w @thinkwerke/oss && npm run build -w @thinkwerke/tfledger",
     "check:text": "node scripts/check-text.mjs",
     "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file apps/hub/public/sbom.cdx.json",
     "check:csp": "node scripts/csp-verify.mjs"

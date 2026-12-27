@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("story")).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1], next: all[i + 1], n: i + 1 },
+  }));
+}
+const { entry, prev, next, n } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={`${entry.data.title} | tfledger story`} description={entry.data.summary}>
+  <article class="tw-wrap page">
+    <a class="back tw-mono" href="/story/">All chapters</a>
+    <header class="head">
+      <p class="tw-eyebrow">Chapter {String(n).padStart(2, "0")}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="tw-lede">{entry.data.summary}</p>
+    </header>
+    <div class="tw-prose"><Content /></div>
+    <nav class="pager">
+      {prev ? <a href={`/story/${prev.id}/`}><span class="tw-mono">Previous</span>{prev.data.title}</a> : <span></span>}
+      {next ? <a class="r" href={`/story/${next.id}/`}><span class="tw-mono">Next</span>{next.data.title}</a> : <a class="r" href="/roadmap/"><span class="tw-mono">Next</span>The roadmap</a>}
+    </nav>
+  </article>
+</Base>
+<style>
+  .page{padding:56px 28px 96px;max-width:860px}
+  .back{font-size:13.5px;color:var(--tw-signal-text)}
+  .back::before{content:"\2190  "}
+  .head{margin:28px 0 40px}
+  .head h1{font-size:clamp(34px,4.4vw,50px);margin:0 0 16px}
+  .pager{display:flex;justify-content:space-between;gap:24px;margin-top:64px;padding-top:24px;border-top:2px solid var(--tw-ink)}
+  .pager a{display:flex;flex-direction:column;gap:4px;color:var(--tw-ink);font-weight:600;font-family:var(--tw-serif);font-size:19px}
+  .pager a:hover{color:var(--tw-signal-text)}
+  .pager .r{text-align:right}
+  .pager .tw-mono{font-size:12px;color:var(--tw-dim);font-weight:400;font-family:var(--tw-mono)}
+</style>

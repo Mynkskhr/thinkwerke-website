@@ -6,7 +6,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 import { chromium } from "playwright";
 
-const sites = ["apps/hub/dist", "apps/docs/dist", "apps/aws/dist", "apps/oss/dist"];
+const sites = ["apps/hub/dist", "apps/docs/dist", "apps/aws/dist", "apps/oss/dist", "apps/tfledger/dist"];
 const types = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
   ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".wasm": "application/wasm",

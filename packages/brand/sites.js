@@ -4,6 +4,7 @@ export const SITES = {
   docs: { label: "Docs", href: "https://docs.thinkwerke.com" },
   aws: { label: "AWS", href: "https://aws.thinkwerke.com" },
   oss: { label: "OSS", href: "https://oss.thinkwerke.com" },
+  tfledger: { label: "tfledger", href: "https://tfledger.thinkwerke.com" },
 };
 
 export const CONTACT = {
