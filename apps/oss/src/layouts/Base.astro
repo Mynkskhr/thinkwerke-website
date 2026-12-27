@@ -6,8 +6,8 @@ import Head from "@thinkwerke/brand/components/Head.astro";
 import SiteHeader from "@thinkwerke/brand/components/SiteHeader.astro";
 import SiteFooter from "@thinkwerke/brand/components/SiteFooter.astro";
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
 
 const links = [
   { label: "Work", href: "/#work" },
@@ -18,9 +18,10 @@ const disclaimer = "oss.thinkwerke.com is an independent record of my own contri
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={title} description={description} />
+    <Head title={title} description={description} noindex={noindex} />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <SiteHeader site="oss" links={links} />
     <main id="main"><slot /></main>
     <SiteFooter note={disclaimer} />
