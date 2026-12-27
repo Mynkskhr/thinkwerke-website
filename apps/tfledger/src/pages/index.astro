@@ -62,6 +62,7 @@ const rules = [
         <h2>One run, one record</h2>
         <p class="lead">tfledger wraps the normal command and appends a single record to a ledger. It records what was used. It changes nothing about what Terraform does.</p>
         <p class="lead">Each record includes the hash of the one before it, so an edit to history is visible to anyone who re checks the chain.</p>
+        <p class="lead"><a class="tw-link" href="/architecture/">See how the single file is organised</a></p>
       </div>
       <dl class="fields">
         {fields.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}

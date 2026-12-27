@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+const parts = [
+  ["Command line", "The only entry point. It starts a run, or calls a reader directly to export, query, report or verify."],
+  ["Terraform execution", "Wraps the normal command. It runs Terraform as usual and changes nothing about what Terraform does."],
+  ["Credential inspection", "Reads the environment to work out what kind of identity is running. It keeps the kind, never the value."],
+  ["Provider and lock file evidence", "Records which provider builds were installed, their hashes, and the state of the lock file."],
+  ["Hash chained ledger", "Receives one record per run. Each record carries the hash of the one before, so edits to history show."],
+  ["Readers", "Four independent readers use the ledger: CycloneDX export for auditors, run queries, run reports, and chain verification."],
+];
+---
+<Base title="Inside tfledger | Architecture" description="How the single file tfledger.py is organised: command line, run evidence, the hash chained ledger and four readers.">
+  <section class="tw-wrap top">
+    <p class="tw-eyebrow">Architecture</p>
+    <h1>Inside the single file</h1>
+    <p class="tw-lede">One Python file, standard library only. Small enough to read in one sitting, and the diagram below shows how its parts connect.</p>
+    <figure class="fig">
+      <a href="/diagrams/inside-the-file.svg"><img src="/diagrams/inside-the-file.svg" width="1200" height="860" alt="Diagram of tfledger.py. The operator invokes the command line, which starts a run in the Terraform execution component. That component runs Terraform, inspects credentials and reads provider and lock file evidence, then appends a record to the hash chained ledger. Four readers use the ledger: CycloneDX export, run queries, run reports and chain verification. The command line also calls those four directly." /></a>
+    </figure>
+    <h2 class="rh">What each part does</h2>
+    <dl class="parts">
+      {parts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+    </dl>
+    <h2 class="rh">Deliberate omissions</h2>
+    <ul class="om">
+      <li>No third party packages, so there is no dependency tree to trust inside a tool that records supply chain facts.</li>
+      <li>No secret values in any record. The ledger holds the credential type and nothing that could be used as a credential.</li>
+      <li>The core is offline by design. Anything that needs vulnerability data is planned as a separate command.</li>
+    </ul>
+    <p class="more"><a class="tw-link" href="/story/03-one-file/">Why one file</a> &middot; <a class="tw-link" href="/roadmap/">What is planned next</a></p>
+  </section>
+</Base>
+<style>
+  .top{padding:72px 28px 96px}
+  .fig{margin:40px 0 0;max-width:1200px}
+  .fig img{display:block;width:100%;height:auto;border:1px solid var(--tw-line);border-radius:10px;background:#fff}
+  .rh{margin:56px 0 0;font-size:28px}
+  .parts{margin:20px 0 0;border-top:2px solid var(--tw-ink);max-width:900px}
+  .parts div{display:grid;grid-template-columns:280px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--tw-line)}
+  @media (max-width:700px){.parts div{grid-template-columns:1fr;gap:4px}}
+  .parts dt{font-weight:600;color:var(--tw-ink)}
+  .parts dd{margin:0;color:var(--tw-muted)}
+  .om{margin:16px 0 0;padding-left:20px;max-width:70ch;color:var(--tw-muted)}
+  .om li{padding:4px 0}
+  .more{margin-top:40px}
+</style>
