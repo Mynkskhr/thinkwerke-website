@@ -11,11 +11,11 @@
     "./components/*": "./components/*"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2"
   },
   "peerDependencies": {
-    "astro": "^7.5.0"
+    "astro": "^7.5.5"
   }
 }
